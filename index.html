@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mio Mendiola — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet, gallery-like, lets the pictures talk; a little playful in the copy, as Mio is.
+   IDEA: a contact sheet / exhibition wall — white walls, work hung edge to edge, small museum labels.
+   PICTURE: a filmstrip of five frames across the first screen, then the full wall of work.
+   COLOUR and TYPE: white wall, near-black ink, one stage-light blue accent; Instrument Serif display, Inter labels.
+   LAYOUT: name across the full width, strip beneath, then Work / Film / About / Contact bands. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e10);--ink:light-dark(#111113,#f2f2f0);--mute:light-dark(#6b6b70,#9a9aa0);--line:light-dark(#e6e6e8,#26262a);--soft:light-dark(#f4f4f5,#17171a);--acc:light-dark(#1f3fd1,#7f96ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{display:block;max-width:100%}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
+.band{padding:clamp(40px,6vw,96px) max(5vw,16px)}
+.wrap{max-width:1320px;margin:0 auto}
+h2{font:400 clamp(36px,5vw,56px)/1.05 "Instrument Serif",Georgia,serif;margin:0 0 .4em;text-wrap:balance}
+.lede{color:var(--mute);max-width:60ch;margin:0 0 32px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(5vw,16px);max-width:none}
+nav .mark{font:400 24px/1 "Instrument Serif",serif;text-decoration:none}
+nav ul{display:flex;gap:clamp(14px,3vw,32px);list-style:none;margin:0;padding:0;font-size:14px}
+nav ul a{text-decoration:none;color:var(--mute)}nav ul a:hover{color:var(--ink)}
+
+/* hero */
+.hero{padding:clamp(28px,5vw,72px) max(5vw,16px) clamp(32px,5vw,64px)}
+.hero h1{font:400 clamp(64px,13vw,200px)/.9 "Instrument Serif",Georgia,serif;margin:0;letter-spacing:-.02em}
+.hero .sub{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;margin:20px 0 clamp(24px,4vw,48px);font-size:15px;color:var(--mute)}
+.hero .sub b{color:var(--ink);font-weight:500}
+.strip{display:grid;grid-template-columns:.773fr .6fr .766fr .667fr .667fr;gap:10px}
+.strip img{width:100%;height:auto;animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.strip img:nth-child(2){animation-delay:.08s}.strip img:nth-child(3){animation-delay:.16s}.strip img:nth-child(4){animation-delay:.24s}.strip img:nth-child(5){animation-delay:.32s}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+@media(prefers-reduced-motion:reduce){.strip img{animation:none}html{scroll-behavior:auto}}
+
+/* work */
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:28px;scrollbar-width:thin}
+.chips button{flex:none;font:500 14px/1 Inter,sans-serif;padding:0 16px;min-height:40px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.chips button:hover{border-color:var(--ink)}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,a:focus-visible,.tile:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.info{margin-top:8px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:8px 48px;padding:0 0 28px;margin-bottom:28px;border-bottom:1px solid var(--line)}
+.info[hidden]{display:none}
+.info h3{font:400 clamp(30px,4vw,44px)/1.05 "Instrument Serif",serif;margin:0 0 6px}
+.info .meta{color:var(--mute);font-size:14px;margin:0}
+.info .roles{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.info .roles span{font-size:13px;padding:4px 10px;background:var(--soft);border-radius:4px}
+.info details{font-size:14px;color:var(--mute);align-self:start}
+.info summary{cursor:pointer;color:var(--ink);font-weight:500;min-height:32px}
+.info details p{margin:.4em 0}
+.wall{columns:4 260px;column-gap:10px}
+.tile{display:block;width:100%;padding:0;border:0;margin:0 0 10px;background:var(--soft);cursor:zoom-in;break-inside:avoid;position:relative;overflow:hidden}
+.tile img{width:100%;height:auto;transition:transform .6s ease,opacity .3s}
+.tile:hover img{transform:scale(1.025)}
+.group{margin-bottom:40px}.group h4{font:500 15px/1.3 Inter,sans-serif;margin:0 0 14px;display:flex;gap:10px;align-items:baseline}.group h4 span{color:var(--mute);font-weight:400}
+.poster{max-width:420px}.poster .tile{margin:0}
+
+/* film */
+.film{background:var(--soft)}
+.reel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.5vw,28px)}
+.vid{text-decoration:none;display:block}
+.vid .frame{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000}
+.vid img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease,opacity .3s}
+.vid:hover img{transform:scale(1.03);opacity:.85}
+.vid .play{position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:10px;color:#fff;font-size:14px;font-weight:500}
+.vid .play i{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center}
+.vid .play i::after{content:"";border-left:14px solid #111;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
+.vid h4{font:400 26px/1.1 "Instrument Serif",serif;margin:14px 0 2px}
+.vid p{margin:0;color:var(--mute);font-size:14px}
+.filmnote{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 48px;margin-bottom:32px}
+.filmnote p{margin:0;color:var(--mute);font-size:14px}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,80px);align-items:start}
+.portraits{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.portraits img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.portraits img:last-child{margin-top:15%}
+.about .bio p{font-size:17px;max-width:60ch}
+.about .bio p:first-of-type{font:400 clamp(26px,3vw,34px)/1.2 "Instrument Serif",serif;max-width:none}
+.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;margin:36px 0 0;padding:0;list-style:none}
+.svc li{padding:16px 0;border-top:1px solid var(--line)}
+.svc b{display:block;font-weight:500}
+.svc span{color:var(--mute);font-size:14px}
+.with{margin-top:36px;font-size:14px;color:var(--mute)}
+.with b{color:var(--ink);font-weight:500;display:block;margin-bottom:4px}
+
+/* contact */
+.contact{border-top:1px solid var(--line);text-align:center}
+.contact h2{font-size:clamp(44px,8vw,112px)}
+.contact h2 em{font-style:italic}
+.lines{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:24px}
+.line{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 14px}
+.line a{font:400 clamp(22px,3.4vw,36px)/1.2 "Instrument Serif",serif;text-decoration:none;border-bottom:1px solid var(--line)}
+.line a:hover{border-color:var(--ink)}
+.copy{font:500 13px/1 Inter,sans-serif;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer}
+.copy:hover{color:var(--ink);border-color:var(--ink)}
+footer{padding:24px max(5vw,16px);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:50;background:rgba(10,10,12,.96);display:none;grid-template-rows:auto minmax(0,1fr) auto;color:#eee}
+.lb.on{display:grid}
+.lb header{display:flex;justify-content:space-between;align-items:center;padding:10px 12px 10px 20px;font-size:14px}
+.lb .stage{display:grid;place-items:center;padding:0 64px;min-height:0}
+.lb .stage img{max-width:100%;max-height:100%;object-fit:contain}
+.lb button{background:transparent;border:0;color:#eee;cursor:pointer;min-width:48px;min-height:48px;font:400 28px/1 Inter,sans-serif}
+.lb button:hover{color:#fff}
+.lb .nav{position:absolute;top:50%;transform:translateY(-50%)}
+.lb .prev{left:8px}.lb .next{right:8px}
+.lb footer{border:0;color:#aaa;justify-content:center}
+
+@media(max-width:900px){.wall{columns:3 200px}}
+@media(max-width:720px){
+  nav ul{gap:14px;font-size:13px}
+  .strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:max(-5vw,-16px)}
+  .strip img{flex:none;height:min(62vh,440px);width:auto;scroll-snap-align:start}
+  .info,.filmnote,.about{grid-template-columns:1fr}
+  .reel{grid-template-columns:1fr}
+  .svc{grid-template-columns:1fr}
+  .wall{columns:2;column-gap:6px}.tile{margin-bottom:6px}
+  .lb .stage{padding:0 8px}.lb .nav{top:auto;bottom:4px;transform:none}
+}
+@media(max-width:420px){nav .mark{font-size:20px}nav ul li:first-child{display:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="mark" href="#top">Mio Mendiola</a>
+<ul><li><a href="#photos">Photos</a></li><li><a href="#videos">Videos</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul></div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+<h1>Mio Mendiola</h1>
+<div class="sub"><span><b>Photographer, Videographer &amp; Creative Director</b></span><span>Based in the Philippines · Available for bookings</span></div>
+<div class="strip"><img src="img/hero-1.jpg" width="1368" height="1770" alt="Two dancers in silhouette, grainy black and white"><img src="img/hero-2.jpg" width="810" height="1350" alt="Dancer in a handstand against a blue backdrop"><img src="img/hero-3.jpg" width="1379" height="1800" alt="Dancers embracing on stage in blue light"><img src="img/hero-4.jpg" width="1200" height="1800" alt="Portrait against a deep red backdrop"><img src="img/hero-5.jpg" width="1200" height="1800" alt="Guitarist singing under stage lights"></div>
+</div></header>
+
+<section class="band" id="photos"><div class="wrap">
+<h2>Photos</h2>
+<div class="chips" id="chips" role="toolbar" aria-label="Filter by project"></div>
+<div class="info" id="info" hidden></div>
+<div id="wall"></div>
+</div></section>
+
+<section class="band film" id="videos"><div class="wrap">
+<h2>Videos</h2>
+<div class="filmnote"><p><b style="color:var(--ink);font-weight:500">Let's Get PhysiCADS 2026</b> — Company of Ateneo Dancers. Creative director, director and director of photography on the teaser and main video; videographer on the Peak Power and R&amp;R pieces.</p>
+<p>Video by Andie Dazo, Dan Drilon, Adi Fernandez, Mio Mendiola · Score by Audz Imbao · Special thanks to Arsenal Cinematography Company, 901 Studios and Livecatch.</p></div>
+<div class="reel" id="reel"></div>
+</div></section>
+
+<section class="band" id="about"><div class="wrap about">
+<div class="portraits"><img src="img/about-02.jpg" alt="Portrait of Mio Mendiola seated on a stool" loading="lazy"><img src="img/about-03.jpg" alt="Portrait of Mio Mendiola in a long coat" loading="lazy"></div>
+<div class="bio">
+<h2>About</h2>
+<p>Hi, I'm Mio — a visual learner and storyteller.</p>
+<p>My hope is that whoever's looking gets more than a nice photograph out of it — that something actually impacts.</p>
+<p>I'm drawn to ideas that are a little stupid, a little fun, sometimes outright outrageous — the kind that don't take themselves too seriously but somehow still work. But of course, I love work with a whole lot of meaning behind it.</p>
+<p>Whether I'm on set or documenting what's on stage, the goal is always to make some impact — silly or meaningful.</p>
+<ul class="svc">
+<li><b>Creative direction</b><span>Concepts, art direction and shoot planning for campaigns and shows</span></li>
+<li><b>Performance &amp; stage</b><span>Dance concerts, competitions and live productions</span></li>
+<li><b>Portrait &amp; editorial</b><span>Studio portraits, modeling and campaign key visuals</span></li>
+<li><b>Music &amp; live</b><span>Gigs, band portraits and artist coverage</span></li>
+<li><b>Events</b><span>Conferences, ceremonies and institutional coverage</span></li>
+<li><b>Video</b><span>Direction, cinematography and videography for promos and reels</span></li>
+</ul>
+</div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+<h2>Shall we?</h2>
+<p class="lede" style="margin:0 auto">Shoots, shows, campaigns or a slightly outrageous idea — send a note with the date, place and what you have in mind.</p>
+<div class="lines">
+<div class="line"><a href="mailto:mmendiola.work@gmail.com">mmendiola.work@gmail.com</a><button class="copy" data-copy="mmendiola.work@gmail.com">Copy email</button></div>
+<div class="line"><a href="tel:+639692920637">+63 969 292 0637</a><button class="copy" data-copy="+63 969 292 0637">Copy number</button></div>
+</div>
+</div></section>
+
+<footer><span>© 2026 Mio Mendiola</span><span>Photography · Video · Creative direction</span></footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+<header><span id="lbt"></span><button id="lbx" aria-label="Close">×</button></header>
+<div class="stage"><img id="lbi" alt=""></div>
+<footer id="lbc"></footer>
+<button class="nav prev" id="lbp" aria-label="Previous photo">‹</button><button class="nav next" id="lbn" aria-label="Next photo">›</button>
+</div>
+
+<script>
+{
+const D={"tbc-01":[615,410],"tbc-02":[615,410],"tbc-03":[615,410],"tbc-04":[410,615],"tbc-05":[410,615],"tbc-06":[615,346],"tbc-07":[615,410],"tbc-08":[615,410],"tbc-09":[410,615],"tbc-10":[410,615],"tbc-11":[411,615],"tbc-12":[615,248],"tbc-13":[499,615],"tbc-14":[615,250],"tbc-15":[615,410],"tbc-16":[615,410],"tbc-17":[615,410],"tbc-18":[615,410],"tbc-19":[410,615],"tbc-20":[615,410],"tbc-21":[615,410],"tbc-22":[864,1080],"uaap-01":[900,900],"uaap-02":[900,900],"uaap-03":[900,900],"uaap-04":[900,900],"uaap-05":[900,900],"wod-01":[1200,800],"wod-02":[1148,766],"wod-03":[1151,767],"wod-04":[1200,800],"wod-05":[1151,767],"wod-06":[1200,800],"wod-07":[977,651],"wod-08":[826,551],"wod-09":[1200,800],"wod-10":[1200,800],"wod-11":[1120,747],"wod-12":[606,404],"wod-13":[678,452],"wod-14":[800,1200],"wod-15":[1200,800],"wod-16":[634,423],"wod-17":[798,532],"wod-18":[1132,755],"wod-19":[1134,756],"wod-20":[572,381],"graju-01":[1132,755],"graju-02":[1200,800],"graju-03":[1182,788],"graju-04":[1200,800],"graju-05":[1020,680],"graju-06":[1200,800],"graju-07":[1200,800],"graju-08":[1200,800],"graju-09":[1200,800],"graju-10":[1130,753],"graju-11":[1200,800],"graju-12":[1200,800],"rib-01":[774,1161],"rib-02":[800,1067],"rib-03":[713,1070],"rib-04":[781,1172],"rib-05":[410,615],"rib-06":[410,273],"rib-07":[478,615],"rib-08":[410,273],"rib-09":[446,669],"rib-10":[410,615],"rib-11":[852,568],"rib-12":[410,615],"rib-13":[663,442],"rib-14":[520,347],"rib-15":[410,615],"rib-16":[410,273],"rib-17":[410,615],"rib-18":[410,273],"rib-19":[410,273],"rib-20":[410,615],"uniqlo-01":[432,540],"uniqlo-02":[432,540],"uniqlo-03":[432,540],"uniqlo-04":[432,540],"uniqlo-05":[432,540],"uniqlo-06":[432,540],"uniqlo-07":[432,540],"uniqlo-08":[432,540],"uniqlo-09":[432,540],"uniqlo-10":[432,540],"model-01":[800,1200],"model-02":[800,1000],"model-03":[800,1200],"model-04":[800,1000],"model-05":[800,1200],"model-06":[800,1200],"model-07":[800,1000],"model-08":[800,1200],"model-09":[800,1000],"model-10":[800,1000],"model-11":[749,1123],"model-12":[800,1200],"model-13":[800,1000],"model-14":[800,1200],"model-15":[800,1200],"music-01":[410,615],"music-02":[410,615],"music-03":[410,615],"music-04":[410,615],"music-05":[410,615],"music-06":[410,615],"music-07":[410,273],"music-08":[410,273],"music-09":[410,615],"music-10":[410,273],"music-11":[410,615],"music-12":[410,615],"music-13":[410,273],"music-14":[410,273],"music-15":[800,1200],"music-16":[800,1200],"music-17":[1200,800]};
+const P=[
+ {id:'tbc',t:'Two Be Continued',y:'Year End Concert 2026',c:'Company of Ateneo Dancers',r:['Creative director','Photographer'],g:[{t:'Poster',r:['Creative director'],poster:1,k:k=>k==='tbc-22'},{t:'Concert photos',r:['Photographer'],k:k=>k!=='tbc-22'}],cr:['Creative Direction by Phia Rañola, Max Cotoco, Louise Mendoza','Artistic Direction by Joaquin Bautista, Bel De Silva, Gab Donayre, Kiko Lozano, Mio Mendiola, Nina Sandejas, Sab Protesta, Sasha Rocha, Aidan Tan, Mati Ting, Zeph Llaga','Movement Direction by Didi de Vera, Lenny Leyes','Photos by Mio Mendiola, Nina Sandejas','Graphic Design by Kiko Lozano · Logotype by Bel De Silva','Styling by Colleen Beltran, Chelsea Acogido, Kylene Du, Sophia Ancheta, Mercy Francisco, Doti Yao, Celyne Sy','Set Design by Joaquin Bautista, Sasha Rocha, Aidan Tan','Assisted by CADs\' Brand and Marketing Department and the Production Staff Committee','Venue courtesy of the Chua family']},
+ {id:'uaap',t:'UAAP Street Dance Competition S88',y:'Season 88',c:'Company of Ateneo Dancers',r:['Creative director','Photographer'],cr:['Creative Direction by Phia Rañola, Yana Victorino','Artistic Direction by Chelsea Agocido, Mio Mendiola, Nina Sandejas, Celyne Sy, Nikka Villar','Photos by Mio Mendiola, Nina Sandejas','Graphic Design by Nikka Villar','Assisted by the CADs\' Brand and Marketing Team and Production Staff Committee']},
+ {id:'wod',t:'World of Dance 2026',y:'2026',c:'Company of Ateneo Dancers',r:['Photographer']},
+ {id:'graju',t:'GRAJU 2026',y:'2026',c:'Global Research Alliance of Jesuit Universities',r:['Event photographer']},
+ {id:'rib',t:'Rhythm-in-Blue',y:'2023, 2024, 2025',c:'Company of Ateneo Dancers',r:['Photographer']},
+ {id:'uniqlo',t:'CADS × Uniqlo',y:'Campaign',c:'Company of Ateneo Dancers',r:['Photographer'],cr:['Creative Direction by Ali Mitra, Olivia Atienza, Phia Rañola, Lexie Toledo','Styling Direction by Colleen Beltran, Sophia Ancheta, Gab Donayre','Photos by Mio Mendiola, Nina Sandejas, Jinah Pagcu','Graphic Design by Bel De Silva, Kiko Lozano','Special Thanks to Cafeteria Studios and CADs\' Contemporary Division']},
+ {id:'model',t:'Modeling',y:'Portrait series',c:'Sidney Flores · Isla Feria · Crissa De Guia',r:['Creative director','Photographer']},
+ {id:'music',t:'Music',y:'Live & artist portraits',c:'Parokya ni Edgar · Adie · Over October · The Ridleys · Autotelic · Munimuni · Paolo Sandejas',r:['Photographer']}
+];
+const imgs=[];
+P.forEach(p=>Object.keys(D).filter(k=>k.startsWith(p.id+'-')).sort().forEach(k=>imgs.push({k,p,w:D[k][0],h:D[k][1]})));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+let view=[],cur=0;
+
+
+/* chips */
+$('chips').innerHTML=P.map(p=>`<button data-id="${p.id}" aria-pressed="false">${esc(p.t)}</button>`).join('');
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)filter(b.dataset.id)});
+
+function filter(id){
+ for(const b of $('chips').children)b.setAttribute('aria-pressed',b.dataset.id===id);
+ view=imgs.filter(i=>i.p.id===id);
+ const p=P.find(x=>x.id===id),inf=$('info');
+ if(p){inf.hidden=false;inf.innerHTML=`<div><h3>${esc(p.t)}</h3><p class="meta">${esc(p.y)} · ${esc(p.c)}</p><div class="roles">${p.r.map(r=>`<span>${esc(r)}</span>`).join('')}</div></div>`+(p.cr?`<details><summary>Full credits</summary>${p.cr.map(c=>`<p>${esc(c)}</p>`).join('')}</details>`:'<div></div>')}
+ const tile=(i,n)=>`<button class="tile" data-n="${n}" aria-label="Open ${esc(i.p.t)} photo ${n+1}"><img src="img/t/${i.k}.jpg" width="${i.w}" height="${i.h}" alt="${esc(i.p.t)}" loading="lazy" decoding="async"></button>`;
+ const groups=p.g||[{t:'',r:null,k:()=>true}];let n=0;
+ $('wall').innerHTML=groups.map(g=>{const items=view.filter(i=>g.k(i.k));const html=items.map(i=>{i.r=g.r;return tile(i,n++)}).join('');
+  return `<div class="group">${g.t?`<h4>${esc(g.t)}<span>${esc(g.r.join(', '))}</span></h4>`:''}<div class="${g.poster?'poster':'wall'}">${html}</div></div>`}).join('');
+ view=groups.flatMap(g=>view.filter(i=>g.k(i.k)));
+}
+$('wall').addEventListener('click',e=>{const t=e.target.closest('.tile');if(t)open(+t.dataset.n)});
+
+/* lightbox */
+const lb=$('lb'),lbi=$('lbi');let last=null;
+function show(){const i=view[cur];lbi.src=`img/${i.k}.jpg`;lbi.alt=i.p.t;lbi.style.maxWidth=i.w+'px';lbi.style.maxHeight='min(100%,'+i.h+'px)';$('lbt').textContent=i.p.t+' — '+i.p.y;$('lbc').textContent=(cur+1)+' / '+view.length+' · '+(i.r||i.p.r).join(', ')}
+function open(n){last=document.activeElement;cur=n;show();lb.classList.add('on');document.body.style.overflow='hidden';$('lbx').focus()}
+function close(){lb.classList.remove('on');document.body.style.overflow='';if(last)last.focus()}
+function step(d){cur=(cur+d+view.length)%view.length;show()}
+$('lbx').onclick=close;$('lbp').onclick=()=>step(-1);$('lbn').onclick=()=>step(1);
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('stage'))close()});
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+let sx=null;lb.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+lb.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)step(dx<0?1:-1);sx=null});
+
+/* film */
+const V=[
+ {img:'vid8-02',t:'Teaser',s:'Let\'s Get PhysiCADS 2026 · Creative director, director, DP',u:'https://www.instagram.com/reel/DU-pyQej7c4/',on:'Instagram'},
+ {img:'vid8-01',t:'Main video',s:'Let\'s Get PhysiCADS 2026 · Creative director, director, DP',u:'https://www.instagram.com/reel/DVTQP5DjG1N/',on:'Instagram'},
+ {img:'vid9-01',t:'Peak Power',s:'Let\'s Get PhysiCADS 2026 · Videographer',u:'https://drive.google.com/file/d/1UdeoB0f1BOqHcMWiIh9VcRrZY5j59ENb/view?usp=sharing',on:'Google Drive'},
+ {img:'vid9-02',t:'R&R — Rest and Refuel',s:'Let\'s Get PhysiCADS 2026 · Videographer',u:'https://drive.google.com/file/d/1OjKIsWYgjb_KjMRq_DXUSDWnhSnXtVal/view?usp=sharing',on:'Google Drive'}
+];
+$('reel').innerHTML=V.map(v=>`<a class="vid" href="${v.u}" target="_blank" rel="noopener"><div class="frame"><img src="img/${v.img}.jpg" alt="Still from ${esc(v.t)}" loading="lazy"><span class="play"><i></i>Watch on ${esc(v.on)}</span></div><h4>${esc(v.t)}</h4><p>${esc(v.s)}</p></a>`).join('');
+
+/* copy */
+document.addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;const o=b.textContent;try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Copied'}catch(_){b.textContent=b.dataset.copy}setTimeout(()=>b.textContent=o,1800)});
+}
+</script>
+</body>
+</html>
